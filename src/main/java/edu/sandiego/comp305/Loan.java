@@ -9,14 +9,17 @@ public abstract class Loan {
 
     protected Bank bank;
 
+    protected String loanType;
+
     protected static final int MONTHS_PER_YEAR = 12;
 
     public Loan (final double purchasePrice, final double downPaymentPrice,
-                 final int years, final Bank bank) {
+                 final int years, final Bank bank, final String loanType) {
         this.purchasePrice = purchasePrice;
         this.downPaymentPrice = downPaymentPrice;
         this.years = years;
         this.bank = bank;
+        this.loanType = loanType;
     }
 
     public double getPurchasePrice() {
@@ -35,16 +38,30 @@ public abstract class Loan {
         return bank;
     }
 
-    public InvestmentResult calculateResult(){
+    public String getLoanType() {
+        return loanType;
+    }
+
+    public LoanResult calculateResult(){
         return null;
     }
 
     public double calculateMonthlyPayment(){
-        final double principle = purchasePrice - downPaymentPrice;
+        final double principal = purchasePrice - downPaymentPrice;
         final int months = years * MONTHS_PER_YEAR;
-        if (principle <= 0.0 || months <= 0) {
+        if (principal <= 0.0 || months <= 0) {
             return 0.0;
         }
-        return 0.0;
+
+        final double monthlyRate =
+                bank.getRate(loanType) / MONTHS_PER_YEAR;
+        if (monthlyRate == 0) {
+            return principal / months;
+        }
+
+        return principal * monthlyRate
+                / (1 - Math.pow(1 + monthlyRate, -months));
+
     }
 }
+
