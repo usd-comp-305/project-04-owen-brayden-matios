@@ -9,6 +9,8 @@ public abstract class Loan {
 
     protected Bank bank;
 
+    protected static final int MONTHS_PER_YEAR = 12;
+
     public Loan (final double purchasePrice, final double downPaymentPrice,
                  final int years, final Bank bank) {
         this.purchasePrice = purchasePrice;
@@ -38,6 +40,11 @@ public abstract class Loan {
     }
 
     public double calculateMonthlyPayment(){
+        final double principle = purchasePrice - downPaymentPrice;
+        final int months = years * MONTHS_PER_YEAR;
+        if (principle <= 0.0 || months <= 0) {
+            return 0.0;
+        }
         return 0.0;
     }
 }
