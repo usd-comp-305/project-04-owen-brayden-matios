@@ -3,7 +3,7 @@ package edu.sandiego.comp305;
 import java.util.Map;
 
 public abstract class Bank {
-    private String name;
+    private String namel;
 
     private Map<String, Double> rates;
 
