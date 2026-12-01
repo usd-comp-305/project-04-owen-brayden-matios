@@ -4,7 +4,7 @@ import java.util.Map;
 
 public class WellsFargoBank extends Bank {
     public WellsFargoBank(){
-        super("Wells Fargo", Map.of("placeholder", 0.00));
+        super("Wells Fargo", Map.of(), Map.of());
     }
 }
 
