@@ -1,8 +1,6 @@
 package edu.sandiego.comp305;
 
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 public abstract class Bank {
     private final String name;
@@ -20,17 +18,19 @@ public abstract class Bank {
         return name;
     }
 
-//    public Set<String> getAccountTypes(){
-//        return rates.keySet();
-//    }
-//
-//    public List<Double> getRate(final String accountType){
-//        final List<Double> rate = rates.get(accountType);
-//        if(rate == null){
-//            throw new IllegalArgumentException(
-//                    "Account type " + accountType
-//                    + " is not a valid account type.");
-//        }
-//        return rate;
-//    }
+    public Double getRate(final String accountType, final Double balance) {
+        double rate = 0.0;
+        if (accountType.equals("SavingsAccount")){
+            Map<Double, Double> rates = savingsRates.get(accountType);
+            //Stuff for choosing rate dependent on balance
+        } else if (accountType.equals("CarLoan") || accountType.equals("HouseLoan")) {
+            Map<Integer, Double> rates = loanRates.get(accountType);
+            //Stuff for choosing rate dependent on year
+        } else {
+            throw new IllegalArgumentException(
+                    "Account type " + accountType
+                            + " is not a valid account type.");
+        }
+        return rate;
+    }
 }
