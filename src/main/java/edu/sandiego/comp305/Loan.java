@@ -61,7 +61,6 @@ public abstract class Loan {
 
         return principal * monthlyRate
                 / (1 - Math.pow(1 + monthlyRate, -months));
-
     }
 }
 

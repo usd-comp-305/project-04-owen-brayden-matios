@@ -4,11 +4,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 class LoanTest {
     private Bank fakeBank;
+
+    private double DELTA = 0.01;
 
     @BeforeEach
     void setUp() {
@@ -44,6 +45,22 @@ class LoanTest {
         when(fakeBank.getRate("Auto")).thenReturn(0.0);
         final Loan loan = new CarLoan(1200.0,0.0,1,fakeBank);
         assertEquals(100.0,loan.calculateMonthlyPayment());
+    }
+
+    @Test
+    void testCalculateMonthlyPaymentThirtyYearMortgageAtSixPercent() {
+        when(fakeBank.getRate("Mortgage")).thenReturn(0.06);
+        final Loan loan = new HouseLoan(200000.0, 0.0, 30, fakeBank);
+        assertEquals(1199.10, loan.calculateMonthlyPayment(), DELTA);
+    }
+
+    @Test
+    void testCalculateMonthlyPaymentSameInputsGiveSamePaymentForCarAndHouse() {
+        when(fakeBank.getRate("Auto")).thenReturn(0.06);
+        when(fakeBank.getRate("Mortgage")).thenReturn(0.06);
+        final Loan car = new CarLoan(20000.0, 0.0, 5, fakeBank);
+        final Loan house = new HouseLoan(20000.0, 0.0, 5, fakeBank);
+        assertEquals(car.calculateMonthlyPayment(), house.calculateMonthlyPayment(), DELTA);
     }
 }
 
