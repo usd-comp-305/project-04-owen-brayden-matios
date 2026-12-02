@@ -43,7 +43,15 @@ public abstract class Loan {
     }
 
     public LoanResult calculateResult(){
-        return null;
+        final double monthlyPayment = calculateMonthlyPayment();
+        if (monthlyPayment <= 0.0){
+            return new LoanResult(0.0, 0.0, 0.0);
+        }
+
+        final double principal = purchasePrice - downPaymentPrice;
+        final double totalPaid = monthlyPayment * years * MONTHS_PER_YEAR;
+        final double totalInterest = totalPaid - principal;
+        return new LoanResult(monthlyPayment, totalPaid, totalInterest);
     }
 
     public double calculateMonthlyPayment(){

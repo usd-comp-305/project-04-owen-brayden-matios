@@ -17,9 +17,32 @@ class LoanTest {
     }
 
     @Test
-    void testCalculateResultIsNull() {
-        final Loan loan = new CarLoan(0.0,0.0,0,null);
-        assertNull(loan.calculateResult());
+    void testCalculateResultIsZero() {
+        final Loan loan = new CarLoan(0.0, 0.0, 0, fakeBank);
+        final LoanResult result = loan.calculateResult();
+        assertEquals(0.0, result.getMonthlyPayment());
+        assertEquals(0.0, result.getTotalPaid());
+        assertEquals(0.0, result.getTotalInterest());
+    }
+
+    @Test
+    void testCalculateResultMonthlyCarPaymentOfOneDollar() {
+        when(fakeBank.getRate("Auto")).thenReturn(0.0);
+        final Loan loan = new CarLoan(12.0, 0.0, 1, fakeBank);
+        final LoanResult result = loan.calculateResult();
+        assertEquals(1.0, result.getMonthlyPayment(), DELTA);
+        assertEquals(12.0, result.getTotalPaid(), DELTA);
+        assertEquals(0.0, result.getTotalInterest(), DELTA);
+    }
+
+    @Test
+    void testCalculateResultThirtyYearMortgage() {
+        when(fakeBank.getRate("Mortgage")).thenReturn(0.06);
+        final Loan loan = new HouseLoan(200000.0, 0.0, 30, fakeBank);
+        final LoanResult result = loan.calculateResult();
+        assertEquals(1199.10, result.getMonthlyPayment(), DELTA);
+        assertEquals(431676.38, result.getTotalPaid(), 0.1);
+        assertEquals(231676.38, result.getTotalInterest(), 0.1);
     }
 
     @Test
