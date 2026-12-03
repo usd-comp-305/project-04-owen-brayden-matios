@@ -5,13 +5,16 @@ import java.util.Map;
 public abstract class Bank {
     private final String name;
 
-    private final Map<String, Map<Double, Double>> savingsRates;
-    private final Map<String, Map<Integer, Double>> loanRates;
+    private final Map<Double, Double> savingsRates;
+    private final Map<Integer, Double> mortgageRates;
+    private final Map<Integer, Double> carLoanRates;
 
-    public Bank(final String name, final Map<String, Map<Double, Double>> savingsRates, final Map<String, Map<Integer, Double>> loanRates){
+
+    public Bank(final String name, final Map<Double, Double> savingsRates, final Map<Integer, Double> mortgageRates, final Map<Integer, Double> carLoanRates){
         this.name = name;
         this.savingsRates = Map.copyOf(savingsRates);
-        this.loanRates = Map.copyOf(loanRates);
+        this.mortgageRates = Map.copyOf(mortgageRates);
+        this.carLoanRates = Map.copyOf(carLoanRates);
     }
 
     public String getName(){
@@ -20,13 +23,24 @@ public abstract class Bank {
 
     public Double getRate(final String accountType, final Double balance) {
         double rate = 0.0;
-        if (accountType.equals("SavingsAccount")){
-            Map<Double, Double> rates = savingsRates.get(accountType);
+        if (accountType.equals("SavingsAccount")) {
+            savingsRates.get(balance);
             //Stuff for choosing rate dependent on balance
-        } else if (accountType.equals("CarLoan") || accountType.equals("HouseLoan")) {
-            Map<Integer, Double> rates = loanRates.get(accountType);
-            //Stuff for choosing rate dependent on year
         } else {
+            throw new IllegalArgumentException(
+                    "Account type " + accountType
+                            + " is not a valid account type.");
+        }
+        return rate;
+    }
+
+    public Double getRate(final String accountType, final int years) {
+        double rate = 0.0;
+        if (accountType.equals("Mortgage")) {
+            mortgageRates.get(years);
+        } else if (accountType.equals("CarLoan")){
+            carLoanRates.get(years);
+        }else {
             throw new IllegalArgumentException(
                     "Account type " + accountType
                             + " is not a valid account type.");
