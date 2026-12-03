@@ -7,7 +7,7 @@ import java.util.Map;
 
 public class BankOfAmerica extends Bank {
     public BankOfAmerica(){
-        super("BankOfAmerica", Map.of(), Map.of());
+        super("BankOfAmerica", Map.of(), Map.of(), Map.of());
 //        super("BankOfAmerica",
 //                Map.of("SavingsAccount", Map.of(0.0, 0.0001, 50000.0, 0.0002)),
 //                Map.of("CarLoan", Map.of(30, LOANSTUFF, 15, LOANSTUFF)),
