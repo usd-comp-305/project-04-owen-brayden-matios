@@ -75,5 +75,16 @@ public class Simulator {
 
 
     public static void main(final String[] args) {
+        try (Scanner in = new Scanner(System.in)) {
+            System.out.println("1) Invest   2) Take out a loan");
+            final int mode = in.nextInt();
+            if (mode == INVEST) {
+                runAccount(in);
+            } else if (mode == LOAN) {
+                runLoan(in);
+            } else {
+                throw new IllegalArgumentException("Invalid choice");
+            }
+        }
     }
 }
