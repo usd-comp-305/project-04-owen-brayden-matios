@@ -3,14 +3,22 @@ package edu.sandiego.comp305;
 import java.util.Scanner;
 
 public class Simulator {
+    private static final int INVEST = 1;
+
+    private static final int LOAN = 2;
+
     private static final int CHASE_BANK = 1;
 
     private static final int BANK_OF_AMERICA = 2;
 
     private static final int WELLS_FARGO = 3;
 
+    private static final int AUTO_LOAN = 1;
+
+    private static final int MORTGAGE = 2;
+
     private static Bank chooseBank(final Scanner input) {
-        System.out.println("Choose bank: 1) Chase Bank 2) Bank Of America 3) Wells Fargo);
+        System.out.println("Choose bank: 1) Chase Bank 2) Bank Of America 3) Wells Fargo");
         final int choice = input.nextInt();
         switch (choice) {
             case CHASE_BANK:
@@ -23,9 +31,48 @@ public class Simulator {
                 throw new IllegalArgumentException();
         }
     }
-    
-    public void run(){
+
+    private static void runAccount(final Scanner in) {
+        final Bank bank = chooseBank(in);
+        System.out.println("Amount to invest:");
+        final double amount = in.nextDouble();
+        System.out.println("Years:");
+        final int years = in.nextInt();
+
+        final Investment account = new SavingsAccount(amount, years, bank);
+        final InvestmentResult result = account.calculateGrowth();
+        System.out.printf("Final balance: $%.2f%n", result.getFinalBalance());
+        System.out.printf("Interest earned: $%.2f%n",
+                result.getTotalInterest());
     }
+
+    private static void runLoan(final Scanner in) {
+        final Bank bank = chooseBank(in);
+        System.out.println("Loan: 1) Car  2) House");
+        final int type = in.nextInt();
+        System.out.println("Purchase price:");
+        final double price = in.nextDouble();
+        System.out.println("Down payment:");
+        final double down = in.nextDouble();
+        System.out.println("Years:");
+        final int years = in.nextInt();
+
+        final Loan loan;
+        if (type == AUTO_LOAN) {
+            loan = new CarLoan(price, down, years, bank);
+        } else if (type == MORTGAGE) {
+            loan = new HouseLoan(price, down, years, bank);
+        } else {
+            throw new IllegalArgumentException("Invalid loan choice");
+        }
+        final LoanResult result = loan.calculateResult();
+        System.out.printf("Monthly payment: $%.2f%n",
+                result.getMonthlyPayment());
+        System.out.printf("Total paid: $%.2f%n", result.getTotalPaid());
+        System.out.printf("Total interest: $%.2f%n",
+                result.getTotalInterest());
+    }
+
 
     public static void main(final String[] args) {
     }
