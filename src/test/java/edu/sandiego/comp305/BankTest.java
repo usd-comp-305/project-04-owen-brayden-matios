@@ -63,20 +63,20 @@ public class BankTest {
     }
 
     @Test
-    public void testCarLoanRateFirstKey(){
+    public void testAutoLoanRateFirstKey(){
         Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of(8, 0.012, 20, 0.25)){};
-        assertEquals(0.012, testBank.getRate("CarLoan", 8));
+        assertEquals(0.012, testBank.getRate("AutoLoan", 8));
     }
 
     @Test
-    public void testGetCarLoanRateSecondKey(){
+    public void testGetAutoLoanRateSecondKey(){
         Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of(5, 0.002, 12, 0.13, 15, 0.4321)){};
-        assertEquals(0.13, testBank.getRate("CarLoan", 12));
+        assertEquals(0.13, testBank.getRate("AutoLoan", 12));
     }
 
     @Test
-    public void testGetCarLoanRateOnInvalidYearDuration(){
+    public void testGetAutoLoanRateOnInvalidYearDuration(){
         Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of(1, 0.03, 4, 2.32)){};
-        assertThrows(IllegalArgumentException.class, () -> testBank.getRate("CarLoan", 5));
+        assertThrows(IllegalArgumentException.class, () -> testBank.getRate("AutoLoan", 5));
     }
 }
