@@ -15,8 +15,8 @@ class CheckingAccount
 class SavingsAccount
 
 abstract class Loan
-class CarLoan
-class HouseLoan
+class AutoLoan
+class Mortgage
 
 Bank <|-- BankOfAmerica
 Bank <|-- ChaseBank
@@ -27,7 +27,7 @@ BankAccount <|-- CheckingAccount
 BankAccount <|-- SavingsAccount
 
 Investment <|-- Loan
-Loan <|-- CarLoan
-BankAccount <|-- HouseLoan
+Loan <|-- AutoLoan
+Loan <|-- Mortgage
 
 @enduml
