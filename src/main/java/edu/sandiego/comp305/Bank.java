@@ -22,10 +22,20 @@ public abstract class Bank {
     }
 
     public Double getRate(final String accountType, final Double balance) {
-        double rate = 0.0;
+        double rate = 0.00;
+        double minBalance = -1.00;
         if (accountType.equals("SavingsAccount")) {
-            savingsRates.get(balance);
-            //Stuff for choosing rate dependent on balance
+            for(Double key : savingsRates.keySet()){
+                if (balance >= key && key > minBalance){
+                    minBalance = key;
+                    rate = savingsRates.get(key);
+                }
+            }
+            if(minBalance == -1.00){
+                throw new IllegalArgumentException(
+                        "Your balance does not meet the minimum " +
+                                "balance requirements for a Savings Account");
+            }
         } else {
             throw new IllegalArgumentException(
                     "Account type " + accountType
@@ -37,14 +47,26 @@ public abstract class Bank {
     public Double getRate(final String accountType, final int years) {
         double rate = 0.0;
         if (accountType.equals("Mortgage")) {
-            mortgageRates.get(years);
+            for(int key : mortgageRates.keySet()){
+                if (key == years){
+                    rate = mortgageRates.get(key);
+                    return rate;
+                }
+            }
         } else if (accountType.equals("CarLoan")){
-            carLoanRates.get(years);
-        }else {
+            for(int key : carLoanRates.keySet()){
+                if (key == years){
+                    rate = carLoanRates.get(key);
+                    return rate;
+                }
+            }
+        } else {
             throw new IllegalArgumentException(
                     "Account type " + accountType
                             + " is not a valid account type.");
         }
-        return rate;
+        throw new IllegalArgumentException(
+                "Your number of years does not meet the " +
+                        "year requirements for a loan plan");
     }
 }
