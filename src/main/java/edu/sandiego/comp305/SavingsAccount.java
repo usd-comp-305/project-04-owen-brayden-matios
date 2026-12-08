@@ -7,6 +7,7 @@ public class SavingsAccount extends BankAccount {
                           final Bank bank) {
         super(amount, years, bank);
     }
+
     @Override
     public InvestmentResult calculateGrowth() {
         final double rate = getBank().getRate("savings");
