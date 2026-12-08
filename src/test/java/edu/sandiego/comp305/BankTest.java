@@ -10,73 +10,73 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class BankTest {
     @Test
     public void testGetName(){
-        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of()){};
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of()){};
         assertEquals("Testing", testBank.getName());
     }
 
     @Test
     public void testGetRateOnInvalidAccountType() {
-        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of()){};
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of()){};
         assertThrows(IllegalArgumentException.class, () -> testBank.getRate("Checking", 1000.00));
     }
 
     @Test
     public void testGetSavingsRateFirstKey(){
-        Bank testBank = new Bank("Testing", Map.of(0.0, 0.001), Map.of(), Map.of()){};
+        Bank testBank = new Bank("Testing", Map.of(0.0, 0.001), Map.of(), Map.of(), Map.of()){};
         assertEquals(0.001, testBank.getRate("SavingsAccount", 0.0));
     }
 
     @Test
     public void testGetSavingsRateThirdKey(){
-        Bank testBank = new Bank("Testing", Map.of(0.0, 0.001, 100.00, 0.002, 10000.00, 0.05), Map.of(), Map.of()){};
+        Bank testBank = new Bank("Testing", Map.of(0.0, 0.001, 100.00, 0.002, 10000.00, 0.05), Map.of(), Map.of(), Map.of()){};
         assertEquals(0.05, testBank.getRate("SavingsAccount", 20000.00));
     }
 
     @Test
     public void testNotMeetingMinimumBalanceReq(){
-        Bank testBank = new Bank("Testing", Map.of(10000.00, 0.01, 200000.00, 0.02), Map.of(), Map.of()){};
+        Bank testBank = new Bank("Testing", Map.of(10000.00, 0.01, 200000.00, 0.02), Map.of(), Map.of(), Map.of()){};
         assertThrows(IllegalArgumentException.class, () -> testBank.getRate("SavingsAccount", 500.0));
     }
 
     @Test
     public void testGetRateOnInvalidAccountType2() {
-        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of()){};
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of()){};
         assertThrows(IllegalArgumentException.class, () -> testBank.getRate("BananaAccount", 12));
     }
 
     @Test
     public void testGetMortgageRateFirstKey(){
-        Bank testBank = new Bank("Testing", Map.of(), Map.of(1, 0.02), Map.of()){};
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(1, 0.02), Map.of()){};
         assertEquals(0.02, testBank.getRate("Mortgage", 1));
     }
 
     @Test
     public void testGetMortgageRateFourthKey(){
-        Bank testBank = new Bank("Testing", Map.of(), Map.of(1, 0.02, 2, 0.05, 5, 0.12, 10, 0.43), Map.of()){};
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(1, 0.02, 2, 0.05, 5, 0.12, 10, 0.43), Map.of()){};
         assertEquals(0.43, testBank.getRate("Mortgage", 10));
     }
 
     @Test
     public void testGetMortgageRateOnInvalidYearDuration(){
-        Bank testBank = new Bank("Testing", Map.of(), Map.of(1, 0.02), Map.of()){};
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(1, 0.02), Map.of()){};
         assertThrows(IllegalArgumentException.class, () -> testBank.getRate("Mortgage", 5));
     }
 
     @Test
     public void testCarLoanRateFirstKey(){
-        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(8, 0.012, 20, 0.25)){};
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of(8, 0.012, 20, 0.25)){};
         assertEquals(0.012, testBank.getRate("CarLoan", 8));
     }
 
     @Test
     public void testGetCarLoanRateSecondKey(){
-        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(5, 0.002, 12, 0.13, 15, 0.4321)){};
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of(5, 0.002, 12, 0.13, 15, 0.4321)){};
         assertEquals(0.13, testBank.getRate("CarLoan", 12));
     }
 
     @Test
     public void testGetCarLoanRateOnInvalidYearDuration(){
-        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(1, 0.03, 4, 2.32)){};
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of(1, 0.03, 4, 2.32)){};
         assertThrows(IllegalArgumentException.class, () -> testBank.getRate("CarLoan", 5));
     }
 }

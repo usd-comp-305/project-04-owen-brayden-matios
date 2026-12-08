@@ -1,18 +1,21 @@
 package edu.sandiego.comp305;
 
+import javax.swing.*;
 import java.util.Map;
 
 public abstract class Bank {
     private final String name;
 
     private final Map<Double, Double> savingsRates;
+    private final Map<Double, Double> checkingRates;
     private final Map<Integer, Double> mortgageRates;
     private final Map<Integer, Double> autoLoanRates;
 
 
-    public Bank(final String name, final Map<Double, Double> savingsRates, final Map<Integer, Double> mortgageRates, final Map<Integer, Double> carLoanRates){
+    public Bank(final String name, final Map<Double, Double> savingsRates, final Map<Double, Double> checkingRates, final Map<Integer, Double> mortgageRates, final Map<Integer, Double> carLoanRates){
         this.name = name;
         this.savingsRates = Map.copyOf(savingsRates);
+        this.checkingRates = Map.copyOf(checkingRates);
         this.mortgageRates = Map.copyOf(mortgageRates);
         this.autoLoanRates = Map.copyOf(carLoanRates);
     }
@@ -25,23 +28,36 @@ public abstract class Bank {
         double rate = 0.00;
         double minBalance = -1.00;
         if (accountType.equals("SavingsAccount")) {
-            for(Double key : savingsRates.keySet()){
-                if (balance >= key && key > minBalance){
+            for (Double key : savingsRates.keySet()) {
+                if (balance >= key && key > minBalance) {
                     minBalance = key;
                     rate = savingsRates.get(key);
                 }
             }
-            if(minBalance == -1.00){
+            if(rate ==  0.00){
                 throw new IllegalArgumentException(
                         "Your balance does not meet the minimum " +
                                 "balance requirements for a Savings Account");
             }
-        } else {
+            return rate;
+        } else if (accountType.equals("CheckingAccount")) {
+            for (Double key : checkingRates.keySet()) {
+                if (balance >= key && key > minBalance) {
+                    minBalance = key;
+                    rate = checkingRates.get(key);
+                }
+            }
+            if(rate ==  0.00){
+                throw new IllegalArgumentException(
+                        "Your balance does not meet the minimum " +
+                                "balance requirements for a Savings Account");
+            }
+            return rate;
+        } else{
             throw new IllegalArgumentException(
                     "Account type " + accountType
-                            + " is not a valid account type.");
+                            + "is not a valid account type.");
         }
-        return rate;
     }
 
     public Double getRate(final String accountType, final int years) {
