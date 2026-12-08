@@ -7,8 +7,11 @@ public abstract class Bank {
     private final String name;
 
     private final Map<Double, Double> savingsRates;
+
     private final Map<Double, Double> checkingRates;
+
     private final Map<Integer, Double> mortgageRates;
+
     private final Map<Integer, Double> autoLoanRates;
 
 
