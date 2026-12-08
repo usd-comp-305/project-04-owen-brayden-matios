@@ -7,14 +7,14 @@ public abstract class Bank {
 
     private final Map<Double, Double> savingsRates;
     private final Map<Integer, Double> mortgageRates;
-    private final Map<Integer, Double> carLoanRates;
+    private final Map<Integer, Double> autoLoanRates;
 
 
     public Bank(final String name, final Map<Double, Double> savingsRates, final Map<Integer, Double> mortgageRates, final Map<Integer, Double> carLoanRates){
         this.name = name;
         this.savingsRates = Map.copyOf(savingsRates);
         this.mortgageRates = Map.copyOf(mortgageRates);
-        this.carLoanRates = Map.copyOf(carLoanRates);
+        this.autoLoanRates = Map.copyOf(carLoanRates);
     }
 
     public String getName(){
@@ -53,10 +53,10 @@ public abstract class Bank {
                     return rate;
                 }
             }
-        } else if (accountType.equals("CarLoan")){
-            for(int key : carLoanRates.keySet()){
+        } else if (accountType.equals("AutoLoan")){
+            for(int key : autoLoanRates.keySet()){
                 if (key == years){
-                    rate = carLoanRates.get(key);
+                    rate = autoLoanRates.get(key);
                     return rate;
                 }
             }
