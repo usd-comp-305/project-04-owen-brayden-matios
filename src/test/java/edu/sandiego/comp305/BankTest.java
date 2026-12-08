@@ -33,7 +33,7 @@ public class BankTest {
     }
 
     @Test
-    public void testNotMeetingMinimumBalanceReq(){
+    public void testSavingsNotMeetingMinimumBalanceReq(){
         Bank testBank = new Bank("Testing", Map.of(10000.00, 0.01, 200000.00, 0.02), Map.of(), Map.of(), Map.of()){};
         assertThrows(IllegalArgumentException.class, () -> testBank.getRate("SavingsAccount", 500.0));
     }
@@ -78,5 +78,23 @@ public class BankTest {
     public void testGetAutoLoanRateOnInvalidYearDuration(){
         Bank testBank = new Bank("Testing", Map.of(), Map.of(), Map.of(), Map.of(1, 0.03, 4, 2.32)){};
         assertThrows(IllegalArgumentException.class, () -> testBank.getRate("AutoLoan", 5));
+    }
+
+    @Test
+    public void testGetCheckingRateFirstKey(){
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(0.00, 0.003, 5000.00, 0.02), Map.of(), Map.of()){};
+        assertEquals(0.003, testBank.getRate("CheckingAccount", 30.00));
+    }
+
+    @Test
+    public void testGetCheckingRateThirdKey(){
+        Bank testBank = new Bank("Testing", Map.of(), Map.of(0.00, 0.003, 5000.00, 0.02, 75000.00, 0.12), Map.of(), Map.of()){};
+        assertEquals(0.12, testBank.getRate("CheckingAccount", 30000000.00));
+    }
+
+    @Test
+    public void testCheckingNotMeetingMinimumBalanceReq(){
+        Bank testBank = new Bank("Testing", Map.of(25.00, 0.01), Map.of(501.00, 0.23, 76600.00, 0.33), Map.of(), Map.of()){};
+        assertThrows(IllegalArgumentException.class, () -> testBank.getRate("CheckingAccount", 500.0));
     }
 }

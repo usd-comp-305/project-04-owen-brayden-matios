@@ -34,7 +34,7 @@ public abstract class Bank {
                     rate = savingsRates.get(key);
                 }
             }
-            if(rate ==  0.00){
+            if(minBalance ==  -1.00){
                 throw new IllegalArgumentException(
                         "Your balance does not meet the minimum " +
                                 "balance requirements for a Savings Account");
@@ -47,7 +47,7 @@ public abstract class Bank {
                     rate = checkingRates.get(key);
                 }
             }
-            if(rate ==  0.00){
+            if(minBalance ==  -1.00){
                 throw new IllegalArgumentException(
                         "Your balance does not meet the minimum " +
                                 "balance requirements for a Savings Account");
