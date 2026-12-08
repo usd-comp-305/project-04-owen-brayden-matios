@@ -1,14 +1,28 @@
 package edu.sandiego.comp305;
 
 public abstract class BankAccount implements Investment {
-    private double amount;
+    private static final double BASE_MULTIPLER = 1.0;
 
-    private int years;
+    private final double amount;
 
-    private Bank bank;
+    private final int years;
+
+    private final Bank bank;
 
     public BankAccount(final double amount, final int years,
                        final Bank bank) {
+        if (amount < 0) {
+            throw new IllegalArgumentException(
+                    "Starting Amount has to be positive.");
+        }
+        if (years < 0) {
+            throw new IllegalArgumentException(
+                    "Years can never be negative.");
+        }
+        if (bank == null) {
+            throw new IllegalArgumentException(
+                    "Bank cannot be null.");
+        }
         this.amount = amount;
         this.years = years;
         this.bank = bank;
