@@ -1,6 +1,8 @@
 package edu.sandiego.comp305;
 
 public abstract class Loan {
+    protected static final int MONTHS_PER_YEAR = 12;
+
     protected double purchasePrice;
 
     protected double downPaymentPrice;
@@ -10,8 +12,6 @@ public abstract class Loan {
     protected Bank bank;
 
     protected String loanType;
-
-    protected static final int MONTHS_PER_YEAR = 12;
 
     public Loan (final double purchasePrice, final double downPaymentPrice,
                  final int years, final Bank bank, final String loanType) {
