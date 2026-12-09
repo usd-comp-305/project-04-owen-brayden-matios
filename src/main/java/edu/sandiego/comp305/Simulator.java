@@ -76,7 +76,7 @@ public class Simulator {
 
     public static void main(final String[] args) {
         try (Scanner in = new Scanner(System.in)) {
-            System.out.println("1) Invest   2) Take out a loan");
+            System.out.println("Enter the number that corresponds with the investment: 1) Invest   2) Take out a loan");
             final int mode = in.nextInt();
             if (mode == INVEST) {
                 runAccount(in);
