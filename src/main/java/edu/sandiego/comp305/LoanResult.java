@@ -1,14 +1,14 @@
 package edu.sandiego.comp305;
 
 public class LoanResult {
-    private final double monthlyPayment;
+    private double monthlyPayment;
 
-    private final double totalPaid;
+    private double totalPaid;
 
-    private final double totalInterest;
+    private double totalInterest;
 
-    public LoanResult(double monthlyPayment, double totalPaid,
-                      double totalInterest) {
+    public LoanResult(final double monthlyPayment, final double totalPaid,
+                      final double totalInterest) {
         this.monthlyPayment = monthlyPayment;
         this.totalPaid = totalPaid;
         this.totalInterest = totalInterest;
