@@ -7,9 +7,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class LoanTest {
-    private Bank fakeBank;
+    private static final double DELTA = 0.01;
 
-    private double DELTA = 0.01;
+    private Bank fakeBank;
 
     @BeforeEach
     void setUp() {
