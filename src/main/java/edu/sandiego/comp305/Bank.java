@@ -1,6 +1,5 @@
 package edu.sandiego.comp305;
 
-import javax.swing.*;
 import java.util.Map;
 
 public abstract class Bank {
@@ -15,7 +14,11 @@ public abstract class Bank {
     private final Map<Integer, Double> autoLoanRates;
 
 
-    public Bank(final String name, final Map<Double, Double> savingsRates, final Map<Double, Double> checkingRates, final Map<Integer, Double> mortgageRates, final Map<Integer, Double> carLoanRates){
+    public Bank(final String name,
+                final Map<Double, Double> savingsRates,
+                final Map<Double, Double> checkingRates,
+                final Map<Integer, Double> mortgageRates,
+                final Map<Integer, Double> carLoanRates){
         this.name = name;
         this.savingsRates = Map.copyOf(savingsRates);
         this.checkingRates = Map.copyOf(checkingRates);
@@ -31,7 +34,9 @@ public abstract class Bank {
         double rate = 0.00;
         double minBalance = -1.00;
         if (accountType.equals("SavingsAccount")) {
-            for (Double key : savingsRates.keySet()) {
+            for (Map.Entry<Double, Double> entry
+                    : savingsRates.entrySet()) {
+                final Double key = entry.getKey();
                 if (balance >= key && key > minBalance) {
                     minBalance = key;
                     rate = savingsRates.get(key);
@@ -44,7 +49,9 @@ public abstract class Bank {
             }
             return rate;
         } else if (accountType.equals("CheckingAccount")) {
-            for (Double key : checkingRates.keySet()) {
+            for (Map.Entry<Double, Double> entry
+                    : checkingRates.entrySet()) {
+                final Double key = entry.getKey();
                 if (balance >= key && key > minBalance) {
                     minBalance = key;
                     rate = checkingRates.get(key);
@@ -53,7 +60,7 @@ public abstract class Bank {
             if(minBalance ==  -1.00){
                 throw new IllegalArgumentException(
                         "Your balance does not meet the minimum " +
-                                "balance requirements for a Savings Account");
+                                "balance requirements for a Checking Account");
             }
             return rate;
         } else{
@@ -64,19 +71,18 @@ public abstract class Bank {
     }
 
     public Double getRate(final String accountType, final int years) {
-        double rate = 0.0;
         if (accountType.equals("Mortgage")) {
-            for(int key : mortgageRates.keySet()){
-                if (key == years){
-                    rate = mortgageRates.get(key);
-                    return rate;
+            for (Map.Entry<Integer, Double> entry
+                    : mortgageRates.entrySet()) {
+                if (entry.getKey() == years) {
+                    return entry.getValue();
                 }
             }
         } else if (accountType.equals("AutoLoan")){
-            for(int key : autoLoanRates.keySet()){
-                if (key == years){
-                    rate = autoLoanRates.get(key);
-                    return rate;
+            for (Map.Entry<Integer, Double> entry
+                    : autoLoanRates.entrySet()) {
+                if (entry.getKey() == years) {
+                    return entry.getValue();
                 }
             }
         } else {
