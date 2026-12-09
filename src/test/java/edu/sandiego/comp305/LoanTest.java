@@ -83,7 +83,7 @@ class LoanTest {
         when(fakeBank.getRate("Mortgage")).thenReturn(0.06);
         final Loan car = new AutoLoan(20000.0, 0.0, 5, fakeBank);
         final Loan house = new Mortgage(20000.0, 0.0, 5, fakeBank);
-        assertEquals(car.calculateMonthlyPayment(), house.calculateMonthlyPayment(), DELTA);
+        assertEquals(car.calculateMonthlyPayment(),
+                house.calculateMonthlyPayment(), DELTA);
     }
 }
-
