@@ -6,7 +6,7 @@ import static org.mockito.Mockito.mock;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BankAccountTest {
-    private Bank bank;
+    private Bank fakeBank;
 
     private static class FakeBankAccount extends BankAccount {
         FakeBankAccount(final double amount, final int years,
@@ -21,15 +21,14 @@ class BankAccountTest {
     }
     @BeforeEach
     void setUp() {
-        fakeBank = Mockito.mock(Bank.class);
+        fakeBank = mock(Bank.class);
     }
     @Test
     void testRealValidAccount() {
-        Bank bank = new ChaseBank();
-        BankAccount account = new fakeBank(430.0, 5, bank);
+        final BankAccount account = new FakeBankAccount(430.0,5, fakeBank);
 
         assertEquals(430.0, account.getAmount());
         assertEquals(5, account.getYears());
-        assertEquals(bank, account.getBank());
+        assertEquals(fakeBank, account.getBank());
     }
 }
