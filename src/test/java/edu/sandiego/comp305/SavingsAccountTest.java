@@ -9,12 +9,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class SavingsAccountTest {
     private Bank fakeBank;
 
-    private static class FakeBank extends Bank {
-        FakeBank(final Map<String, Double> rates) {
-            super("Fake Bank", rates);
-        }
-    }
-
     @BeforeEach
     void setUp() {
         fakeBank = new FakeBank(Map.of("savings", 0.05));
@@ -27,6 +21,12 @@ class SavingsAccountTest {
         final InvestmentResult result = account.calculateGrowth();
         assertEquals(548.801, result.getFinalBalance(), 0.001);
         assertEquals(118.801, result.getTotalInterest(), 0.001);
+    }
+
+    private static class FakeBank extends Bank {
+        FakeBank(final Map<String, Double> rates) {
+            super("Fake Bank", rates);
+        }
     }
 
 }
