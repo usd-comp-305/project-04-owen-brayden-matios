@@ -1,0 +1,33 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class Bank
+class BankOfAmerica
+class ChaseBank
+class WellsFargoBank
+
+class InvestmentResult
+class LoanResult
+
+interface Investment
+abstract class BankAccount
+class CheckingAccount
+class SavingsAccount
+
+abstract class Loan
+class AutoLoan
+class Mortgage
+
+Bank <|-- BankOfAmerica
+Bank <|-- ChaseBank
+Bank <|-- WellsFargoBank
+
+Investment <|-- BankAccount
+BankAccount <|-- CheckingAccount
+BankAccount <|-- SavingsAccount
+
+Investment <|-- Loan
+Loan <|-- AutoLoan
+Loan <|-- Mortgage
+
+@enduml
