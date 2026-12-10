@@ -3,26 +3,95 @@ package edu.sandiego.comp305;
 import java.util.Map;
 
 public abstract class Bank {
-    private String name;
+    private final String name;
 
-    private Map<String, Double> rates;
+    private final Map<Double, Double> savingsRates;
 
-    public Bank(final String name, final Map<String, Double> rates){
+    private final Map<Double, Double> checkingRates;
+
+    private final Map<Integer, Double> mortgageRates;
+
+    private final Map<Integer, Double> autoLoanRates;
+
+
+    public Bank(final String name,
+                final Map<Double, Double> savingsRates,
+                final Map<Double, Double> checkingRates,
+                final Map<Integer, Double> mortgageRates,
+                final Map<Integer, Double> carLoanRates){
         this.name = name;
-        this.rates = Map.copyOf(rates);
+        this.savingsRates = Map.copyOf(savingsRates);
+        this.checkingRates = Map.copyOf(checkingRates);
+        this.mortgageRates = Map.copyOf(mortgageRates);
+        this.autoLoanRates = Map.copyOf(carLoanRates);
     }
 
     public String getName(){
         return name;
     }
 
-    public double getRate(final String accountType){
-        final Double rate = rates.get(accountType);
-        if(rate == null){
+    public Double getRate(final String accountType, final Double balance) {
+        double rate = 0.00;
+        double minBalance = -1.00;
+        if (accountType.equals("SavingsAccount")) {
+            for (Map.Entry<Double, Double> entry
+                    : savingsRates.entrySet()) {
+                final Double key = entry.getKey();
+                if (balance >= key && key > minBalance) {
+                    minBalance = key;
+                    rate = savingsRates.get(key);
+                }
+            }
+            if(minBalance ==  -1.00){
+                throw new IllegalArgumentException(
+                        "Your balance does not meet the minimum " +
+                                "balance requirements for a Savings Account");
+            }
+            return rate;
+        } else if (accountType.equals("CheckingAccount")) {
+            for (Map.Entry<Double, Double> entry
+                    : checkingRates.entrySet()) {
+                final Double key = entry.getKey();
+                if (balance >= key && key > minBalance) {
+                    minBalance = key;
+                    rate = checkingRates.get(key);
+                }
+            }
+            if(minBalance ==  -1.00){
+                throw new IllegalArgumentException(
+                        "Your balance does not meet the minimum " +
+                                "balance requirements for a Checking Account");
+            }
+            return rate;
+        } else{
             throw new IllegalArgumentException(
                     "Account type " + accountType
-                    + " is not a valid account type.");
+                            + "is not a valid account type.");
         }
-        return rate;
+    }
+
+    public Double getRate(final String accountType, final int years) {
+        if (accountType.equals("Mortgage")) {
+            for (Map.Entry<Integer, Double> entry
+                    : mortgageRates.entrySet()) {
+                if (entry.getKey() == years) {
+                    return entry.getValue();
+                }
+            }
+        } else if (accountType.equals("AutoLoan")){
+            for (Map.Entry<Integer, Double> entry
+                    : autoLoanRates.entrySet()) {
+                if (entry.getKey() == years) {
+                    return entry.getValue();
+                }
+            }
+        } else {
+            throw new IllegalArgumentException(
+                    "Account type " + accountType
+                            + " is not a valid account type.");
+        }
+        throw new IllegalArgumentException(
+                "Your number of years does not meet the " +
+                        "year requirements for a loan plan");
     }
 }
