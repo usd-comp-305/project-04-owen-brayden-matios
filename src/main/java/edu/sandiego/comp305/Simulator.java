@@ -59,9 +59,9 @@ public class Simulator {
 
         final Loan loan;
         if (type == AUTO_LOAN) {
-            loan = new CarLoan(price, down, years, bank);
+            loan = new AutoLoan(price, down, years, bank);
         } else if (type == MORTGAGE) {
-            loan = new HouseLoan(price, down, years, bank);
+            loan = new Mortgage(price, down, years, bank);
         } else {
             throw new IllegalArgumentException("Invalid loan choice");
         }
