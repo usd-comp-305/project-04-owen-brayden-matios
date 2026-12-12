@@ -10,7 +10,7 @@ public class CheckingAccount extends BankAccount {
 
     @Override
     public InvestmentResult calculateGrowth() {
-        final double rate = getBank().getRate("checking");
+        final double rate = getBank().getRate("CheckingAccount", getAmount());
         final double finalBalance =
                 getAmount() * Math.pow(BASE_MULTIPLIER + rate, getYears());
         final double totalInterest = finalBalance - getAmount();
