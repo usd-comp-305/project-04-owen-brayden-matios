@@ -4,17 +4,17 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class CarLoanTest {
+class MortgageTest {
 
     @Test
     void testCalculateResultIsNull() {
-        final Loan loan = new CarLoan(0.0,0.0,0,null);
+        final Loan loan = new Mortgage(0.0,0.0,0,null);
         assertNull(loan.calculateResult());
     }
 
     @Test
     void calculateMonthlyPayment() {
-        final Loan loan = new CarLoan(0.0,0.0,0,null);
+        final Loan loan = new Mortgage(0.0,0.0,0,null);
         assertEquals(0.0, loan.calculateMonthlyPayment());
     }
 }
