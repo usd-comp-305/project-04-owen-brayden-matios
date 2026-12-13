@@ -17,6 +17,9 @@ public class Simulator {
 
     private static final int MORTGAGE = 2;
 
+    private Simulator(){
+    }
+
     private static Bank chooseBank(final Scanner input) {
         System.out.println("Choose bank: 1) Chase Bank 2) Bank Of America 3) Wells Fargo");
         final int choice = input.nextInt();
