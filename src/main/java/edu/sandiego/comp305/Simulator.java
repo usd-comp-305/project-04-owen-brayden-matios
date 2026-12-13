@@ -21,7 +21,8 @@ public class Simulator {
     }
 
     private static Bank chooseBank(final Scanner input) {
-        System.out.println("Choose bank: 1) Chase Bank 2) Bank Of America 3) Wells Fargo");
+        System.out.println(
+                "Choose bank: 1) Chase Bank 2) Bank Of America 3) Wells Fargo");
         final int choice = input.nextInt();
         switch (choice) {
             case CHASE_BANK:
@@ -79,7 +80,9 @@ public class Simulator {
 
     public static void main(final String[] args) {
         try (Scanner in = new Scanner(System.in)) {
-            System.out.println("Enter the number that corresponds with the investment: 1) Invest   2) Take out a loan");
+            System.out.println(
+                    "Enter the number that corresponds with the investment:" +
+                            " 1) Invest   2) Take out a loan");
             final int mode = in.nextInt();
             if (mode == INVEST) {
                 runAccount(in);
