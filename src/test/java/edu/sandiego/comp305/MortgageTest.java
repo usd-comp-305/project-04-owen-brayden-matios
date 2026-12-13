@@ -18,7 +18,7 @@ class MortgageTest {
     @Test
     void testCalculateResultUsesMortgageRate() {
         when(fakeBank.getRate("Mortgage", 5)).thenReturn(0.06);
-        final Loan loan = new AutoLoan(30000.0, 10000.0, 5, fakeBank);
+        final Loan loan = new Mortgage(30000.0, 10000.0, 5, fakeBank);
         assertEquals(386.66,
                 loan.calculateResult().getMonthlyPayment(), 0.01);
     }
