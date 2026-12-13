@@ -1,5 +1,6 @@
 package edu.sandiego.comp305;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class Simulator {
@@ -79,7 +80,7 @@ public class Simulator {
 
 
     public static void main(final String[] args) {
-        try (Scanner in = new Scanner(System.in)) {
+        try (Scanner in = new Scanner(System.in, StandardCharsets.UTF_8)) {
             System.out.println(
                     "Enter the number that corresponds with the investment:" +
                             " 1) Invest   2) Take out a loan");
