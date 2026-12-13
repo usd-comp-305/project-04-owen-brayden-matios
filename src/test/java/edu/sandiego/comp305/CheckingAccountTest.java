@@ -81,5 +81,4 @@ class CheckingAccountTest {
             super("Fake Bank", rates);
         }
     }
-
 }

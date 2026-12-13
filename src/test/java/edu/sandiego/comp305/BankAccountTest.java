@@ -45,8 +45,6 @@ class BankAccountTest {
         });
     }
 
-
-
     private static class FakeBankAccount extends BankAccount {
         FakeBankAccount(final double amount, final int years,
                         final Bank bank) {

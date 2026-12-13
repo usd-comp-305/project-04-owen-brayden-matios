@@ -4,7 +4,7 @@ public class CheckingAccount extends BankAccount {
     private static final double BASE_MULTIPLIER = 1.0;
 
     public CheckingAccount(final double amount, final int years,
-                          final Bank bank) {
+                           final Bank bank) {
         super(amount, years, bank);
     }
 
