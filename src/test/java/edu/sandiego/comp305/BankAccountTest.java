@@ -1,11 +1,13 @@
 package edu.sandiego.comp305;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
+
 import static org.mockito.Mockito.mock;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BankAccountTest {
+
+
     private Bank fakeBank;
 
     @BeforeEach
@@ -21,6 +23,29 @@ class BankAccountTest {
         assertEquals(5, account.getYears());
         assertEquals(fakeBank, account.getBank());
     }
+
+    @Test
+    void testInvalidBank() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            new FakeBankAccount(430.0, 5, null);
+        });
+    }
+
+    @Test
+    void testNegativeMoney() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            new FakeBankAccount(-430.0, 5, fakeBank);
+        });
+    }
+
+    @Test
+    void testNegativeYearsSet() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            new FakeBankAccount(430, -5, fakeBank);
+        });
+    }
+
+
 
     private static class FakeBankAccount extends BankAccount {
         FakeBankAccount(final double amount, final int years,

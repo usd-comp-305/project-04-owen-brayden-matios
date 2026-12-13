@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class CheckingAccountTest {
     private Bank fakeBank;
@@ -21,8 +21,59 @@ class CheckingAccountTest {
 
         final InvestmentResult result = account.calculateGrowth();
 
-        assertEquals(451.934, result.getFinalBalance(), 0.001);
-        assertEquals(21.934, result.getTotalInterest(), 0.001);
+        final double roundedBalance =
+                Math.round(result.getFinalBalance() * 100.0) / 100.0;
+        final double roundedInterest =
+                Math.round(result.getTotalInterest() * 100.0) / 100.0;
+
+        assertEquals(451.93, roundedBalance);
+        assertEquals(21.93, roundedInterest);
+    }
+
+    @Test
+    void testFirstYearGrowthRate() {
+        final CheckingAccount account = new CheckingAccount(619.0, 1, fakeBank);
+
+        final InvestmentResult result = account.calculateGrowth();
+
+        final double roundedBalance =
+                Math.round(result.getFinalBalance() * 100.0) / 100.0;
+        final double roundedInterest =
+                Math.round(result.getTotalInterest() * 100.0) / 100.0;
+
+        assertEquals(625.19, roundedBalance);
+        assertEquals(6.19, roundedInterest);
+    }
+
+    @Test
+    void testNoInterest() {
+        final CheckingAccount account = new CheckingAccount(430.0, 0, fakeBank);
+
+        final InvestmentResult result = account.calculateGrowth();
+
+        final double roundedBalance =
+                Math.round(result.getFinalBalance() * 100.0) / 100.0;
+        final double roundedInterest =
+                Math.round(result.getTotalInterest() * 100.0) / 100.0;
+
+        assertEquals(430.0, roundedBalance);
+        assertEquals(0.0, roundedInterest);
+    }
+
+    @Test
+    void testNoBalance() {
+        final CheckingAccount account = new CheckingAccount(0.0, 5, fakeBank);
+
+        final InvestmentResult result = account.calculateGrowth();
+
+        final double roundedBalance =
+                Math.round(result.getFinalBalance() * 100.0) / 100.0;
+        final double roundedInterest =
+                Math.round(result.getTotalInterest() * 100.0) / 100.0;
+
+        assertEquals(0.0, roundedBalance);
+        assertEquals(0.0, roundedInterest);
+
     }
 
     private static class FakeBank extends Bank {
