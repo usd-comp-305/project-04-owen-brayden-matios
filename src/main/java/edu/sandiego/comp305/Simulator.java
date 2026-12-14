@@ -53,7 +53,7 @@ public class Simulator {
 
     private static void runLoan(final Scanner in) {
         final Bank bank = chooseBank(in);
-        System.out.println("Loan: 1) Car  2) House");
+        System.out.println("Loan: 1) Auto  2) Mortgage");
         final int type = in.nextInt();
         System.out.println("Purchase price:");
         final double price = in.nextDouble();
@@ -77,7 +77,6 @@ public class Simulator {
         System.out.printf("Total interest: $%.2f%n",
                 result.getTotalInterest());
     }
-
 
     public static void main(final String[] args) {
         try (Scanner in = new Scanner(System.in, StandardCharsets.UTF_8)) {

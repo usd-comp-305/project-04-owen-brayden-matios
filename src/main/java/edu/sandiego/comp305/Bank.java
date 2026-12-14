@@ -1,6 +1,7 @@
 package edu.sandiego.comp305;
 
 import java.util.Map;
+import java.util.TreeMap;
 
 public abstract class Bank {
     private final String name;
@@ -93,5 +94,19 @@ public abstract class Bank {
         throw new IllegalArgumentException(
                 "Your number of years does not meet the " +
                         "year requirements for a loan plan");
+    }
+
+    public Map<Integer, Double> getLoanRates(final String loanType) {
+        final Map<Integer, Double> rates;
+        if (loanType.equals("Mortgage")) {
+            rates = mortgageRates;
+        } else if (loanType.equals("AutoLoan")) {
+            rates = autoLoanRates;
+        } else {
+            throw new IllegalArgumentException(
+                    "Account type " + loanType
+                            + " is not a valid loan type.");
+        }
+        return new TreeMap<>(rates);
     }
 }
