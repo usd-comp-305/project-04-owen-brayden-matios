@@ -7,6 +7,7 @@ public class LoanStrategy implements SimulatorStrategy {
 
     private static final double PERCENT = 100.0;
 
+    @Override
     public void run(final Scanner in) {
         final Bank bank = Simulator.chooseBank(in);
         System.out.println("Loan: 1) Auto  2) Mortgage");
