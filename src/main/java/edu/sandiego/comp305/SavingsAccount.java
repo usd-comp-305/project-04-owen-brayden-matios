@@ -1,6 +1,12 @@
 package edu.sandiego.comp305;
 
 public class SavingsAccount extends BankAccount {
+    private static final String ACCOUNT_TYPE = "SavingsAccount";
+
+    private static final double BASE_MULTIPLIER = 1.0;
+
+    private static final int MONTHS = 12;
+
     public SavingsAccount(final double amount, final int years,
                           final Bank bank) {
         super(amount, years, bank);
@@ -8,6 +14,12 @@ public class SavingsAccount extends BankAccount {
 
     @Override
     public InvestmentResult calculateGrowth() {
-        return null;
+        final double monthlyRate =
+                getBank().getRate(ACCOUNT_TYPE, getAmount()) / MONTHS;
+        final int totalMonths = getYears() * MONTHS;
+        final double finalBalance = getAmount() *
+                Math.pow(BASE_MULTIPLIER + monthlyRate, totalMonths);
+        final double totalInterest = finalBalance - getAmount();
+        return new InvestmentResult(finalBalance, totalInterest);
     }
 }
