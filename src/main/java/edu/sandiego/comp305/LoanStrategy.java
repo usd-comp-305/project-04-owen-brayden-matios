@@ -24,8 +24,7 @@ public class LoanStrategy implements SimulatorStrategy {
         System.out.println("Down payment:");
         final double down = in.nextDouble();
         printTerms(bank, loanKey);
-        System.out.println("Years:");
-        final int years = in.nextInt();
+        final int years = askTerm(in, bank, loanKey);
         final Loan loan;
         if (type == Simulator.AUTO_LOAN) {
             loan = new AutoLoan(price, down, years, bank);
@@ -54,5 +53,23 @@ public class LoanStrategy implements SimulatorStrategy {
         }
 
         System.out.println("+-------+---------+");
+    }
+
+    private int askTerm(final Scanner in, final Bank bank,
+                        final String loanKey) {
+        final Map<Integer, Double> valid = bank.getLoanRates(loanKey);
+        while (true) {
+            System.out.println("Years:");
+            if (in.hasNextInt()) {
+                final int years = in.nextInt();
+                if (valid.containsKey(years)) {
+                    return years;
+                }
+            } else {
+                in.next();
+            }
+            System.out.println(
+                    "Invalid term. Choose a term from the table.");
+        }
     }
 }
