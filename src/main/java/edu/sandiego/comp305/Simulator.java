@@ -39,19 +39,25 @@ public class Simulator {
 
     public static void main(final String[] args) {
         try (Scanner in = new Scanner(System.in, StandardCharsets.UTF_8)) {
-            System.out.println(
-                    "Enter the number that corresponds with the investment:" +
-                            " 1) Invest   2) Take out a loan");
-            final int mode = in.nextInt();
-            final SimulatorStrategy strategy;
-            if (mode == INVEST) {
-                strategy = new InvestmentStrategy();
-            } else if (mode == LOAN) {
-                strategy = new LoanStrategy();
-            } else {
-                throw new IllegalArgumentException("Invalid choice");
+            boolean again = true;
+            while (again) {
+                System.out.println(
+                        "Enter the number that corresponds with the "
+                                + "investment: 1) Invest   2) Take out a loan");
+                final int mode = in.nextInt();
+                final SimulatorStrategy strategy;
+                if (mode == INVEST) {
+                    strategy = new InvestmentStrategy();
+                } else if (mode == LOAN) {
+                    strategy = new LoanStrategy();
+                } else {
+                    throw new IllegalArgumentException("Invalid choice");
+                }
+                strategy.run(in);
+
+                System.out.println("Run again? (y/n)");
+                again = in.next().equalsIgnoreCase("y");
             }
-            strategy.run(in);
         }
     }
 }
