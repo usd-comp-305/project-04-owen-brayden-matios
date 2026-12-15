@@ -11,7 +11,8 @@ public class InvestmentStrategy implements SimulatorStrategy {
     public void run(final Scanner in) {
         final Bank bank = Simulator.chooseBank(in);
         System.out.println("Account type: 1) Savings  2) Checking");
-        final int type = Simulator.readChoice(in, CHECKING);        final double amount =
+        final int type = Simulator.readChoice(in, CHECKING);
+        final double amount =
                 Simulator.readPositiveDouble(in, "Amount to invest:");
         final int years = Simulator.readPositiveInt(in, "Years:");
 
