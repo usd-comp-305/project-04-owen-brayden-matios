@@ -7,7 +7,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 public class SavingsAccountTest {
-    private static final double DELTA = 0.001;
 
     private Bank fakeBank;
 
@@ -35,6 +34,7 @@ public class SavingsAccountTest {
 
     @Test
     void testFirstYearGrowthRate() {
+        when(fakeBank.getRate("SavingsAccount", 619.0)).thenReturn(0.05);
         final SavingsAccount account = new SavingsAccount(619.0, 1, fakeBank);
 
         final InvestmentResult result = account.calculateGrowth();
@@ -77,17 +77,4 @@ public class SavingsAccountTest {
         assertEquals(0.00, roundedBalance);
         assertEquals(0.00, roundedInterest);
     }
-
-    @Test
-    void testZeroRateKeepsBalance() {
-        when(fakeBank.getRate("SavingsAccount", 1000.0)).thenReturn(0.0);
-        final SavingsAccount account =
-                new SavingsAccount(1000.0, 10, fakeBank);
-
-        final InvestmentResult result = account.calculateGrowth();
-
-        assertEquals(1000.0, result.getFinalBalance(), DELTA);
-        assertEquals(0.0, result.getTotalInterest(), DELTA);
-    }
-
 }

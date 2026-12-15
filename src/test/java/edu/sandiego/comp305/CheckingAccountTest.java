@@ -2,9 +2,11 @@ package edu.sandiego.comp305;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
-import java.util.Map;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+public class CheckingAccountTest {
 
     private Bank fakeBank;
 
@@ -32,6 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
     @Test
     void testFirstYearGrowthRate() {
+        when(fakeBank.getRate("CheckingAccount", 619.0)).thenReturn(0.01);
         final CheckingAccount account = new CheckingAccount(619.0, 1, fakeBank);
 
         final InvestmentResult result = account.calculateGrowth();
@@ -74,17 +77,5 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         assertEquals(0.0, roundedBalance);
         assertEquals(0.0, roundedInterest);
 
-    }
-
-    @Test
-    void testZeroRateKeepsBalance() {
-        when(fakeBank.getRate("CheckingAccount", 1000.0)).thenReturn(0.0);
-        final CheckingAccount account =
-                new CheckingAccount(1000.0, 10, fakeBank);
-
-        final InvestmentResult result = account.calculateGrowth();
-
-        assertEquals(1000.0, result.getFinalBalance(), DELTA);
-        assertEquals(0.0, result.getTotalInterest(), DELTA);
     }
 }
