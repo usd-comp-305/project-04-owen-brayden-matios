@@ -42,8 +42,16 @@ This Java program calculates different types of investments and lets the user co
    ```
 
 3. **Run the Simulator:**
-    * **In IntelliJ IDEA / VS Code:** Open `Simulator.java` and click the green **Run** button next to `main`.
-    * **From the Terminal:**
-      ```bash
-      ./gradlew run --console=plain
-      ```
+   Open `Simulator.java` in IntelliJ IDEA (or VS Code) and click the green **Run** button next to `main`.
+
+4. Pick which type of investment you want (**Bank Account** or **Loan**)
+
+5. Choose which bank you want to do (**Chase Bank**, **Bank of America**, or **Wells Fargo**)
+
+6. Choose which Account Type or Loan Type (**Savings/Checking** or **Auto/Mortgage**)
+
+7. Pick the amount you want to invest in or purchase price (**Your balance** or **payment price**)
+
+8. Decide how long you want to invest in it or how much your down payment will be (**Number of years** or **$ Amount**)
+
+9. View your results (**Final Balance** and **Interest Earned** or **Year** and **Rate**)
