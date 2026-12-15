@@ -62,7 +62,7 @@ public abstract class Loan {
         }
 
         final double monthlyRate =
-                bank.getRate(loanType) / MONTHS_PER_YEAR;
+                bank.getRate(loanType, years) / MONTHS_PER_YEAR;
         if (monthlyRate == 0) {
             return principal / months;
         }

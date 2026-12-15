@@ -6,18 +6,18 @@ import org.junit.jupiter.api.Test;
 import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class CheckingAccountTest {
     private Bank fakeBank;
 
     @BeforeEach
-    void setUp(){
-        fakeBank = new FakeBank(Map.of("checking", 0.01));
+    void setUp() {
+        fakeBank = mock(Bank.class);
     }
 
     @Test
     void testAccurateGrowthRate() {
-
-        final CheckingAccount account = new CheckingAccount(430.0, 5, fakeBank);
+        when(fakeBank.getRate("CheckingAccount", 430.0)).thenReturn(0.01);
+        final CheckingAccount account =
+                new CheckingAccount(430.0, 5, fakeBank);
 
         final InvestmentResult result = account.calculateGrowth();
 
@@ -76,9 +76,15 @@ class CheckingAccountTest {
 
     }
 
-    private static class FakeBank extends Bank {
-        FakeBank(final Map<String, Double> rates) {
-            super("Fake Bank", rates);
-        }
+    @Test
+    void testZeroRateKeepsBalance() {
+        when(fakeBank.getRate("CheckingAccount", 1000.0)).thenReturn(0.0);
+        final CheckingAccount account =
+                new CheckingAccount(1000.0, 10, fakeBank);
+
+        final InvestmentResult result = account.calculateGrowth();
+
+        assertEquals(1000.0, result.getFinalBalance(), DELTA);
+        assertEquals(0.0, result.getTotalInterest(), DELTA);
     }
 }

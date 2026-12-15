@@ -2,21 +2,25 @@ package edu.sandiego.comp305;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import java.util.Map;
-
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
-class SavingsAccountTest {
+public class SavingsAccountTest {
+    private static final double DELTA = 0.001;
+
     private Bank fakeBank;
 
     @BeforeEach
     void setUp() {
-        fakeBank = new FakeBank(Map.of("savings", 0.05));
+        fakeBank = mock(Bank.class);
     }
 
     @Test
     void testCalculateGrowth() {
-        final SavingsAccount account = new SavingsAccount(430.0, 5, fakeBank);
+        when(fakeBank.getRate("SavingsAccount", 430.0)).thenReturn(0.05);
+        final SavingsAccount account =
+                new SavingsAccount(430.0, 5, fakeBank);
 
         final InvestmentResult result = account.calculateGrowth();
 
@@ -74,10 +78,16 @@ class SavingsAccountTest {
         assertEquals(0.00, roundedInterest);
     }
 
-    private static class FakeBank extends Bank {
-        FakeBank(final Map<String, Double> rates) {
-            super("Fake Bank", rates);
-        }
+    @Test
+    void testZeroRateKeepsBalance() {
+        when(fakeBank.getRate("SavingsAccount", 1000.0)).thenReturn(0.0);
+        final SavingsAccount account =
+                new SavingsAccount(1000.0, 10, fakeBank);
+
+        final InvestmentResult result = account.calculateGrowth();
+
+        assertEquals(1000.0, result.getFinalBalance(), DELTA);
+        assertEquals(0.0, result.getTotalInterest(), DELTA);
     }
 
 }

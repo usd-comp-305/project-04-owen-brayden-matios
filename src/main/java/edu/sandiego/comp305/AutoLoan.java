@@ -4,6 +4,6 @@ public class AutoLoan extends Loan {
     public AutoLoan(final double purchasePrice,
                     final double downPaymentAmount,
                     final int years, final Bank bank) {
-        super(purchasePrice, downPaymentAmount, years, bank, "Auto");
+        super(purchasePrice, downPaymentAmount, years, bank, "AutoLoan");
     }
 }

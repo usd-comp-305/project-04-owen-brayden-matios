@@ -27,7 +27,7 @@ class LoanTest {
 
     @Test
     void testCalculateResultMonthlyCarPaymentOfOneDollar() {
-        when(fakeBank.getRate("Auto")).thenReturn(0.0);
+        when(fakeBank.getRate("AutoLoan", 1)).thenReturn(0.0);
         final Loan loan = new AutoLoan(12.0, 0.0, 1, fakeBank);
         final LoanResult result = loan.calculateResult();
         assertEquals(1.0, result.getMonthlyPayment(), DELTA);
@@ -37,7 +37,7 @@ class LoanTest {
 
     @Test
     void testCalculateResultThirtyYearMortgage() {
-        when(fakeBank.getRate("Mortgage")).thenReturn(0.06);
+        when(fakeBank.getRate("Mortgage", 30)).thenReturn(0.06);
         final Loan loan = new Mortgage(200000.0, 0.0, 30, fakeBank);
         final LoanResult result = loan.calculateResult();
         assertEquals(1199.10, result.getMonthlyPayment(), DELTA);
@@ -65,22 +65,22 @@ class LoanTest {
 
     @Test
     void testCalculateMonthlyPaymentZeroRateSplitsPrincipal() {
-        when(fakeBank.getRate("Auto")).thenReturn(0.0);
+        when(fakeBank.getRate("AutoLoan", 1)).thenReturn(0.0);
         final Loan loan = new AutoLoan(1200.0,0.0,1,fakeBank);
         assertEquals(100.0,loan.calculateMonthlyPayment());
     }
 
     @Test
     void testCalculateMonthlyPaymentThirtyYearMortgageAtSixPercent() {
-        when(fakeBank.getRate("Mortgage")).thenReturn(0.06);
+        when(fakeBank.getRate("Mortgage", 30)).thenReturn(0.06);
         final Loan loan = new Mortgage(200000.0, 0.0, 30, fakeBank);
         assertEquals(1199.10, loan.calculateMonthlyPayment(), DELTA);
     }
 
     @Test
     void testCalculateMonthlyPaymentSameInputsGiveSamePaymentForCarAndHouse() {
-        when(fakeBank.getRate("Auto")).thenReturn(0.06);
-        when(fakeBank.getRate("Mortgage")).thenReturn(0.06);
+        when(fakeBank.getRate("AutoLoan", 5)).thenReturn(0.06);
+        when(fakeBank.getRate("Mortgage", 5)).thenReturn(0.06);
         final Loan car = new AutoLoan(20000.0, 0.0, 5, fakeBank);
         final Loan house = new Mortgage(20000.0, 0.0, 5, fakeBank);
         assertEquals(car.calculateMonthlyPayment(),
