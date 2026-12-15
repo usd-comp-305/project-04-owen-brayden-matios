@@ -11,14 +11,9 @@ public class InvestmentStrategy implements SimulatorStrategy {
     public void run(final Scanner in) {
         final Bank bank = Simulator.chooseBank(in);
         System.out.println("Account type: 1) Savings  2) Checking");
-        final int type = in.nextInt();
-        if (type != SAVINGS && type != CHECKING) {
-            throw new IllegalArgumentException("Invalid account choice");
-        }
-        System.out.println("Amount to invest:");
-        final double amount = in.nextDouble();
-        System.out.println("Years:");
-        final int years = in.nextInt();
+        final int type = Simulator.readChoice(in, CHECKING);        final double amount =
+                Simulator.readPositiveDouble(in, "Amount to invest:");
+        final int years = Simulator.readPositiveInt(in, "Years:");
 
         final Investment account;
         if (type == SAVINGS) {

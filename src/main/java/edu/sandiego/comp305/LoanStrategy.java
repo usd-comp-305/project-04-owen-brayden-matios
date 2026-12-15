@@ -19,8 +19,8 @@ public class LoanStrategy implements SimulatorStrategy {
         } else {
             throw new IllegalArgumentException("Invalid loan choice");
         }
-        System.out.println("Purchase price:");
-        final double price = in.nextDouble();
+        final double price =
+                Simulator.readPositiveDouble(in, "Purchase price:");
         System.out.println("Down payment:");
         final double down = in.nextDouble();
         printTerms(bank, loanKey);
