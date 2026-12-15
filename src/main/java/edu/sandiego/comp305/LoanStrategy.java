@@ -10,14 +10,12 @@ public class LoanStrategy implements SimulatorStrategy {
     public void run(final Scanner in) {
         final Bank bank = Simulator.chooseBank(in);
         System.out.println("Loan: 1) Auto  2) Mortgage");
-        final int type = in.nextInt();
+        final int type = Simulator.readChoice(in, Simulator.MORTGAGE);
         final String loanKey;
         if (type == Simulator.AUTO_LOAN) {
             loanKey = "AutoLoan";
-        } else if (type == Simulator.MORTGAGE) {
-            loanKey = "Mortgage";
         } else {
-            throw new IllegalArgumentException("Invalid loan choice");
+            loanKey = "Mortgage";
         }
         final double price =
                 Simulator.readPositiveDouble(in, "Purchase price:");

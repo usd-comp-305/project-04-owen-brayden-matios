@@ -40,7 +40,7 @@ public class Simulator {
     private static SimulatorStrategy chooseStrategy(final Scanner in) {
         System.out.println(
                 "Enter the number that corresponds with the "
-                        + "investment: 1) Invest   2) Take out a loan");
+                        + "investment: 1) Invest in a bank account   2) Take out a loan");
         if (readChoice(in, LOAN) == INVEST) {
             return new InvestmentStrategy();
         }
@@ -98,6 +98,8 @@ public class Simulator {
 
     public static void main(final String[] args) {
         try (Scanner in = new Scanner(System.in, StandardCharsets.UTF_8)) {
+            System.out.println(
+                    "Welcome to the Financial Investment Calculator!");
             boolean again = true;
             while (again) {
                 chooseStrategy(in).run(in);
