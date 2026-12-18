@@ -18,16 +18,32 @@ abstract class Loan
 class AutoLoan
 class Mortgage
 
+interface SimulatorStrategy
+class LoanStrategy
+class InvestmentStrategy
+
+class Simulator
+
+SimulatorStrategy <|.. InvestmentStrategy
+SimulatorStrategy <|.. LoanStrategy
+
+SimulatorStrategy <-- Simulator
+
+Bank <-- BankAccount
+Bank <-- Loan
+
 Bank <|-- BankOfAmerica
 Bank <|-- ChaseBank
 Bank <|-- WellsFargoBank
 
-Investment <|-- BankAccount
+Investment <|.. BankAccount
 BankAccount <|-- CheckingAccount
 BankAccount <|-- SavingsAccount
+InvestmentResult <-- BankAccount
 
-Investment <|-- Loan
+Investment <|.. Loan
 Loan <|-- AutoLoan
 Loan <|-- Mortgage
+LoanResult <-- Loan
 
 @enduml
