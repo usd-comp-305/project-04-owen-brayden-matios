@@ -86,4 +86,18 @@ class LoanTest {
         assertEquals(car.calculateMonthlyPayment(),
                 house.calculateMonthlyPayment(), DELTA);
     }
+
+    @Test
+    void testCalculateGrowthMatchesCalculateResult() {
+        when(fakeBank.getRate("AutoLoan", 5)).thenReturn(0.06);
+        final Loan loan = new AutoLoan(30000.0, 10000.0, 5, fakeBank);
+
+        final LoanResult loanResult = loan.calculateResult();
+        final InvestmentResult growth = loan.calculateGrowth();
+
+        assertEquals(loanResult.getTotalPaid(),
+                growth.getFinalBalance(), DELTA);
+        assertEquals(loanResult.getTotalInterest(),
+                growth.getTotalInterest(), DELTA);
+    }
 }
