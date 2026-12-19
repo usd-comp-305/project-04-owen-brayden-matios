@@ -74,7 +74,8 @@ class LoanTest {
     void testCalculateMonthlyPaymentThirtyYearMortgageAtSixPercent() {
         when(fakeBank.getRate("Mortgage", 30)).thenReturn(0.06);
         final Loan loan = new Mortgage(200000.0, 0.0, 30, fakeBank);
-        assertEquals(1199.10, loan.calculateMonthlyPayment(), DECIMAL_DEVIATION);
+        assertEquals(1199.10, loan.calculateMonthlyPayment(),
+                DECIMAL_DEVIATION);
     }
 
     @Test
