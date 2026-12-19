@@ -1,95 +1,117 @@
 @startuml
+hide empty members
 
+' ---------- Banks ----------
 abstract class Bank {
-  name: String
-  savingsRates: Map<Double, Double>
-  checkingRates: Map<Double, Double>
-  mortgageRates: Map<Integer, Double>
-  autoLoanRates: Map<Integer, Double>
-  getName(): String
-  getRate(accountType: String, balance: Double): Double
-  getRate(accountType: String, years: int): Double
-  getLoanRates(loanType: String): Map<Integer, Double>
+  - name: String
+  - savingsRates: Map<Double, Double>
+  - checkingRates: Map<Double, Double>
+  - mortgageRates: Map<Integer, Double>
+  - autoLoanRates: Map<Integer, Double>
+  + getName(): String
+  + getRate(accountType: String, balance: Double): Double
+  + getRate(accountType: String, years: int): Double
+  + getLoanRates(loanType: String): Map<Integer, Double>
 }
 
 class ChaseBank
 class BankOfAmerica
 class WellsFargoBank
 
+' ---------- Investments ----------
 interface Investment {
-  calculateGrowth(): InvestmentResult
+  + calculateGrowth(): InvestmentResult
 }
 
 class InvestmentResult {
-  finalBalance: double
-  totalInterest: double
-  getFinalBalance(): double
-  getTotalInterest(): double
+  - finalBalance: double
+  - totalInterest: double
+  + getFinalBalance(): double
+  + getTotalInterest(): double
 }
 
 abstract class BankAccount {
-  amount: double
-  years: int
-  bank: Bank
-  getAmount(): double
-  getYears(): int
-  getBank(): Bank
-  calculateGrowth(): InvestmentResult
+  - amount: double
+  - years: int
+  - bank: Bank
+  + getAmount(): double
+  + getYears(): int
+  + getBank(): Bank
+  + calculateGrowth(): InvestmentResult
 }
 
 class SavingsAccount {
-  calculateGrowth(): InvestmentResult
+  - {static} BASE_MULTIPLIER: double
+  + calculateGrowth(): InvestmentResult
 }
 
 class CheckingAccount {
-  calculateGrowth(): InvestmentResult
+  - {static} BASE_MULTIPLIER: double
+  + calculateGrowth(): InvestmentResult
 }
 
+' ---------- Loans ----------
 abstract class Loan {
-  purchasePrice: double
-  downPaymentPrice: double
-  years: int
-  bank: Bank
-  loanType: String
-  getPurchasePrice(): double
-  getDownPaymentPrice(): double
-  getYears(): int
-  getBank(): Bank
-  getLoanType(): String
-  calculateMonthlyPayment(): double
-  calculateResult(): LoanResult
+  # {static} MONTHS_PER_YEAR: int
+  # purchasePrice: double
+  # downPaymentPrice: double
+  # years: int
+  # bank: Bank
+  # loanType: String
+  + getPurchasePrice(): double
+  + getDownPaymentPrice(): double
+  + getYears(): int
+  + getBank(): Bank
+  + getLoanType(): String
+  + calculateMonthlyPayment(): double
+  + calculateResult(): LoanResult
+  + calculateGrowth(): InvestmentResult
 }
 
 class AutoLoan
 class Mortgage
 
 class LoanResult {
-  monthlyPayment: double
-  totalPaid: double
-  totalInterest: double
-  getMonthlyPayment(): double
-  getTotalPaid(): double
-  getTotalInterest(): double
+  - monthlyPayment: double
+  - totalPaid: double
+  - totalInterest: double
+  + getMonthlyPayment(): double
+  + getTotalPaid(): double
+  + getTotalInterest(): double
 }
 
 interface SimulatorStrategy {
-  run(input: Scanner): void
+  + run(input: Scanner): void
 }
 
 class InvestmentStrategy {
-  run(in: Scanner): void
+  - {static} SAVINGS: int
+  - {static} CHECKING: int
+  + run(in: Scanner): void
 }
 
 class LoanStrategy {
-  run(in: Scanner): void
+  - {static} PERCENT: double
+  + run(in: Scanner): void
+  - printTerms(bank: Bank, loanKey: String): void
+  - askTerm(in: Scanner, bank: Bank, loanKey: String): int
 }
 
 class Simulator {
-  {static} chooseBank(in: Scanner): Bank
-  {static} readChoice(in: Scanner, max: int): int
-  {static} readPositiveDouble(in: Scanner, prompt: String): double
-  {static} readPositiveInt(in: Scanner, prompt: String): int
-  {static} main(args: String[]): void
+  + {static} AUTO_LOAN: int
+  + {static} MORTGAGE: int
+  - {static} INVEST: int
+  - {static} LOAN: int
+  - {static} CHASE_BANK: int
+  - {static} BANK_OF_AMERICA: int
+  - {static} WELLS_FARGO: int
+  - Simulator()
+  + {static} chooseBank(in: Scanner): Bank
+  - {static} chooseStrategy(in: Scanner): SimulatorStrategy
+  + {static} readChoice(in: Scanner, max: int): int
+  + {static} readPositiveDouble(in: Scanner, prompt: String): double
+  + {static} readPositiveInt(in: Scanner, prompt: String): int
+  + {static} main(args: String[]): void
 }
 
 Bank <|-- ChaseBank
@@ -113,4 +135,22 @@ Loan --> Bank
 BankAccount ..> InvestmentResult
 Loan ..> LoanResult
 Simulator --> SimulatorStrategy
+
+InvestmentStrategy ..> SavingsAccount : creates
+InvestmentStrategy ..> CheckingAccount : creates
+InvestmentStrategy ..> Investment : uses
+InvestmentStrategy ..> InvestmentResult : reads
+InvestmentStrategy ..> Simulator : calls
+
+LoanStrategy ..> AutoLoan : creates
+LoanStrategy ..> Mortgage : creates
+LoanStrategy ..> Loan : uses
+LoanStrategy ..> LoanResult : reads
+LoanStrategy ..> Simulator : calls
+
+Simulator ..> InvestmentStrategy : creates
+Simulator ..> LoanStrategy : creates
+Simulator ..> ChaseBank : creates
+Simulator ..> BankOfAmerica : creates
+Simulator ..> WellsFargoBank : creates
 @enduml
