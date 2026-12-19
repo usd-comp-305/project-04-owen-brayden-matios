@@ -1,7 +1,5 @@
 @startuml
-hide empty members
 
-' ---------- Banks ----------
 abstract class Bank {
   - name: String
   - savingsRates: Map<Double, Double>
@@ -18,7 +16,6 @@ class ChaseBank
 class BankOfAmerica
 class WellsFargoBank
 
-' ---------- Investments ----------
 interface Investment {
   + calculateGrowth(): InvestmentResult
 }
@@ -28,6 +25,13 @@ class InvestmentResult {
   - totalInterest: double
   + getFinalBalance(): double
   + getTotalInterest(): double
+}
+
+enum BankAccountTypes {
+  CHECKING
+  SAVINGS
+  - typeName: String
+  + getBankType(): String
 }
 
 abstract class BankAccount {
@@ -42,6 +46,7 @@ abstract class BankAccount {
 
 class SavingsAccount {
   - {static} BASE_MULTIPLIER: double
+  - {static} MONTHS: int
   + calculateGrowth(): InvestmentResult
 }
 
@@ -50,7 +55,6 @@ class CheckingAccount {
   + calculateGrowth(): InvestmentResult
 }
 
-' ---------- Loans ----------
 abstract class Loan {
   # {static} MONTHS_PER_YEAR: int
   # purchasePrice: double
@@ -130,27 +134,24 @@ Loan <|-- Mortgage
 SimulatorStrategy <|.. InvestmentStrategy
 SimulatorStrategy <|.. LoanStrategy
 
-BankAccount --> Bank
-Loan --> Bank
+BankAccount "*" --> "1" Bank
+Loan "*" --> "1" Bank
 BankAccount ..> InvestmentResult
+Loan ..> InvestmentResult
 Loan ..> LoanResult
-Simulator --> SimulatorStrategy
 
-InvestmentStrategy ..> SavingsAccount : creates
-InvestmentStrategy ..> CheckingAccount : creates
-InvestmentStrategy ..> Investment : uses
-InvestmentStrategy ..> InvestmentResult : reads
-InvestmentStrategy ..> Simulator : calls
-
-LoanStrategy ..> AutoLoan : creates
-LoanStrategy ..> Mortgage : creates
-LoanStrategy ..> Loan : uses
-LoanStrategy ..> LoanResult : reads
-LoanStrategy ..> Simulator : calls
+SavingsAccount ..> BankAccountTypes : uses
+CheckingAccount ..> BankAccountTypes : uses
 
 Simulator ..> InvestmentStrategy : creates
 Simulator ..> LoanStrategy : creates
 Simulator ..> ChaseBank : creates
 Simulator ..> BankOfAmerica : creates
 Simulator ..> WellsFargoBank : creates
+Simulator --> SimulatorStrategy
+
+InvestmentStrategy ..> SavingsAccount : creates
+InvestmentStrategy ..> CheckingAccount : creates
+LoanStrategy ..> AutoLoan : creates
+LoanStrategy ..> Mortgage : creates
 @enduml
