@@ -11,12 +11,3 @@ public class BankOfAmerica extends Bank {
                 Map.of(15, 0.065, 30, 0.07375));
     }
 }
-
-//Savings Account Rate: 0.01% APY under 50,000 balance
-//                      0.02% APY over 50,000 balance
-//Car Loan Rate: 7.375% Rate and 7.624 APR for 30-year loan
-//               6.500% rate and 6.901 APR for 15-year loan
-//House Loans Rate: 7.375% Rate and 7.623 APR for 30-year loan
-//                  7.250% Rate and 7.531 APR for 20-year loan
-//                  6.500% rate and 6.901 APR for 15-year loan
-
