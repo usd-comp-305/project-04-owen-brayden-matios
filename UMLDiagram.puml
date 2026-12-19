@@ -1,33 +1,157 @@
 @startuml
-'https://plantuml.com/class-diagram
 
-abstract class Bank
-class BankOfAmerica
+abstract class Bank {
+  - name: String
+  - savingsRates: Map<Double, Double>
+  - checkingRates: Map<Double, Double>
+  - mortgageRates: Map<Integer, Double>
+  - autoLoanRates: Map<Integer, Double>
+  + getName(): String
+  + getRate(accountType: String, balance: Double): Double
+  + getRate(accountType: String, years: int): Double
+  + getLoanRates(loanType: String): Map<Integer, Double>
+}
+
 class ChaseBank
+class BankOfAmerica
 class WellsFargoBank
 
-class InvestmentResult
-class LoanResult
+interface Investment {
+  + calculateGrowth(): InvestmentResult
+}
 
-interface Investment
-abstract class BankAccount
-class CheckingAccount
-class SavingsAccount
+class InvestmentResult {
+  - finalBalance: double
+  - totalInterest: double
+  + getFinalBalance(): double
+  + getTotalInterest(): double
+}
 
-abstract class Loan
+enum BankAccountTypes {
+  CHECKING
+  SAVINGS
+  - typeName: String
+  + getBankType(): String
+}
+
+abstract class BankAccount {
+  - amount: double
+  - years: int
+  - bank: Bank
+  + getAmount(): double
+  + getYears(): int
+  + getBank(): Bank
+  + calculateGrowth(): InvestmentResult
+}
+
+class SavingsAccount {
+  - {static} BASE_MULTIPLIER: double
+  - {static} MONTHS: int
+  + calculateGrowth(): InvestmentResult
+}
+
+class CheckingAccount {
+  - {static} BASE_MULTIPLIER: double
+  + calculateGrowth(): InvestmentResult
+}
+
+abstract class Loan {
+  # {static} MONTHS_PER_YEAR: int
+  # purchasePrice: double
+  # downPaymentPrice: double
+  # years: int
+  # bank: Bank
+  # loanType: String
+  + getPurchasePrice(): double
+  + getDownPaymentPrice(): double
+  + getYears(): int
+  + getBank(): Bank
+  + getLoanType(): String
+  + calculateMonthlyPayment(): double
+  + calculateResult(): LoanResult
+  + calculateGrowth(): InvestmentResult
+}
+
 class AutoLoan
 class Mortgage
 
-Bank <|-- BankOfAmerica
+class LoanResult {
+  - monthlyPayment: double
+  - totalPaid: double
+  - totalInterest: double
+  + getMonthlyPayment(): double
+  + getTotalPaid(): double
+  + getTotalInterest(): double
+}
+
+interface SimulatorStrategy {
+  + run(input: Scanner): void
+}
+
+class InvestmentStrategy {
+  - {static} SAVINGS: int
+  - {static} CHECKING: int
+  + run(in: Scanner): void
+}
+
+class LoanStrategy {
+  - {static} PERCENT: double
+  + run(in: Scanner): void
+  - printTerms(bank: Bank, loanKey: String): void
+  - askTerm(in: Scanner, bank: Bank, loanKey: String): int
+}
+
+class Simulator {
+  + {static} AUTO_LOAN: int
+  + {static} MORTGAGE: int
+  - {static} INVEST: int
+  - {static} LOAN: int
+  - {static} CHASE_BANK: int
+  - {static} BANK_OF_AMERICA: int
+  - {static} WELLS_FARGO: int
+  - Simulator()
+  + {static} chooseBank(in: Scanner): Bank
+  - {static} chooseStrategy(in: Scanner): SimulatorStrategy
+  + {static} readChoice(in: Scanner, max: int): int
+  + {static} readPositiveDouble(in: Scanner, prompt: String): double
+  + {static} readPositiveInt(in: Scanner, prompt: String): int
+  + {static} main(args: String[]): void
+}
+
 Bank <|-- ChaseBank
+Bank <|-- BankOfAmerica
 Bank <|-- WellsFargoBank
 
-Investment <|-- BankAccount
-BankAccount <|-- CheckingAccount
-BankAccount <|-- SavingsAccount
+Investment <|.. BankAccount
+Investment <|.. Loan
 
-Investment <|-- Loan
+BankAccount <|-- SavingsAccount
+BankAccount <|-- CheckingAccount
+
 Loan <|-- AutoLoan
 Loan <|-- Mortgage
 
+SimulatorStrategy <|.. InvestmentStrategy
+SimulatorStrategy <|.. LoanStrategy
+
+BankAccount "*" --> "1" Bank
+Loan "*" --> "1" Bank
+BankAccount ..> InvestmentResult
+Loan ..> InvestmentResult
+Loan ..> LoanResult
+
+SavingsAccount ..> BankAccountTypes : uses
+CheckingAccount ..> BankAccountTypes : uses
+
+Simulator ..> InvestmentStrategy : creates
+Simulator ..> LoanStrategy : creates
+Simulator ..> ChaseBank : creates
+Simulator ..> BankOfAmerica : creates
+Simulator ..> WellsFargoBank : creates
+Simulator --> SimulatorStrategy
+
+InvestmentStrategy ..> SavingsAccount : creates
+InvestmentStrategy ..> CheckingAccount : creates
+LoanStrategy ..> AutoLoan : creates
+LoanStrategy ..> Mortgage : creates
 @enduml
