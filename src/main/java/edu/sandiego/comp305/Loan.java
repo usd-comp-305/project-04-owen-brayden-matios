@@ -1,6 +1,6 @@
 package edu.sandiego.comp305;
 
-public abstract class Loan {
+public abstract class Loan implements Investment {
     protected static final int MONTHS_PER_YEAR = 12;
 
     protected double purchasePrice;
@@ -69,6 +69,13 @@ public abstract class Loan {
 
         return principal * monthlyRate
                 / (1 - Math.pow(1 + monthlyRate, -months));
+    }
+
+    @Override
+    public InvestmentResult calculateGrowth() {
+        final LoanResult result = calculateResult();
+        return new InvestmentResult(result.getTotalPaid(),
+                result.getTotalInterest());
     }
 }
 
