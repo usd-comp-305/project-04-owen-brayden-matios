@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class LoanTest {
-    private static final double DELTA = 0.01;
+    private static final double DECIMAL_DEVIATION = 0.01;
 
     private Bank fakeBank;
 
@@ -30,9 +30,9 @@ class LoanTest {
         when(fakeBank.getRate("AutoLoan", 1)).thenReturn(0.0);
         final Loan loan = new AutoLoan(12.0, 0.0, 1, fakeBank);
         final LoanResult result = loan.calculateResult();
-        assertEquals(1.0, result.getMonthlyPayment(), DELTA);
-        assertEquals(12.0, result.getTotalPaid(), DELTA);
-        assertEquals(0.0, result.getTotalInterest(), DELTA);
+        assertEquals(1.0, result.getMonthlyPayment(), DECIMAL_DEVIATION);
+        assertEquals(12.0, result.getTotalPaid(), DECIMAL_DEVIATION);
+        assertEquals(0.0, result.getTotalInterest(), DECIMAL_DEVIATION);
     }
 
     @Test
@@ -40,7 +40,7 @@ class LoanTest {
         when(fakeBank.getRate("Mortgage", 30)).thenReturn(0.06);
         final Loan loan = new Mortgage(200000.0, 0.0, 30, fakeBank);
         final LoanResult result = loan.calculateResult();
-        assertEquals(1199.10, result.getMonthlyPayment(), DELTA);
+        assertEquals(1199.10, result.getMonthlyPayment(), DECIMAL_DEVIATION);
         assertEquals(431676.38, result.getTotalPaid(), 0.1);
         assertEquals(231676.38, result.getTotalInterest(), 0.1);
     }
@@ -74,7 +74,7 @@ class LoanTest {
     void testCalculateMonthlyPaymentThirtyYearMortgageAtSixPercent() {
         when(fakeBank.getRate("Mortgage", 30)).thenReturn(0.06);
         final Loan loan = new Mortgage(200000.0, 0.0, 30, fakeBank);
-        assertEquals(1199.10, loan.calculateMonthlyPayment(), DELTA);
+        assertEquals(1199.10, loan.calculateMonthlyPayment(), DECIMAL_DEVIATION);
     }
 
     @Test
@@ -84,7 +84,7 @@ class LoanTest {
         final Loan car = new AutoLoan(20000.0, 0.0, 5, fakeBank);
         final Loan house = new Mortgage(20000.0, 0.0, 5, fakeBank);
         assertEquals(car.calculateMonthlyPayment(),
-                house.calculateMonthlyPayment(), DELTA);
+                house.calculateMonthlyPayment(), DECIMAL_DEVIATION);
     }
 
     @Test
@@ -96,8 +96,8 @@ class LoanTest {
         final InvestmentResult growth = loan.calculateGrowth();
 
         assertEquals(loanResult.getTotalPaid(),
-                growth.getFinalBalance(), DELTA);
+                growth.getFinalBalance(), DECIMAL_DEVIATION);
         assertEquals(loanResult.getTotalInterest(),
-                growth.getTotalInterest(), DELTA);
+                growth.getTotalInterest(), DECIMAL_DEVIATION);
     }
 }
